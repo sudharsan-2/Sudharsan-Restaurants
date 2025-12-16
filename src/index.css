@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Tamil Nadu inspired color palette */
+    --background: 40 30% 97%;
+    --foreground: 15 30% 15%;
+
+    --card: 40 25% 99%;
+    --card-foreground: 15 30% 15%;
+
+    --popover: 40 25% 99%;
+    --popover-foreground: 15 30% 15%;
+
+    /* Deep vermillion/maroon - temple red */
+    --primary: 5 75% 35%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Warm gold/turmeric */
+    --secondary: 42 80% 55%;
+    --secondary-foreground: 15 30% 15%;
+
+    /* Muted warm tones */
+    --muted: 35 20% 92%;
+    --muted-foreground: 15 15% 45%;
+
+    /* Copper accent */
+    --accent: 25 70% 50%;
+    --accent-foreground: 40 30% 97%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 5 75% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --success: 145 60% 40%;
+    --success-foreground: 40 30% 97%;
+    --warning: 42 90% 50%;
+    --warning-foreground: 15 30% 15%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(5 75% 35%) 0%, hsl(25 70% 45%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42 80% 55%) 0%, hsl(35 75% 60%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(40 30% 97%) 0%, hsl(35 25% 93%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(15 30% 15% / 0.08);
+    --shadow-card: 0 8px 30px -4px hsl(15 30% 15% / 0.1);
+    --shadow-glow: 0 0 40px hsl(5 75% 35% / 0.2);
+
+    --sidebar-background: 40 25% 98%;
+    --sidebar-foreground: 15 30% 25%;
+    --sidebar-primary: 5 75% 35%;
+    --sidebar-primary-foreground: 40 30% 97%;
+    --sidebar-accent: 35 25% 94%;
+    --sidebar-accent-foreground: 15 30% 25%;
+    --sidebar-border: 35 20% 88%;
+    --sidebar-ring: 5 75% 35%;
+  }
+
+  .dark {
+    --background: 15 25% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 15 20% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 15 20% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 5 70% 50%;
+    --primary-foreground: 15 25% 8%;
+
+    --secondary: 42 75% 50%;
+    --secondary-foreground: 15 25% 8%;
+
+    --muted: 15 15% 18%;
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 25 65% 55%;
+    --accent-foreground: 15 25% 8%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 15 15% 20%;
+    --input: 15 15% 20%;
+    --ring: 5 70% 50%;
+
+    --sidebar-background: 15 20% 10%;
+    --sidebar-foreground: 40 15% 90%;
+    --sidebar-primary: 5 70% 50%;
+    --sidebar-primary-foreground: 15 25% 8%;
+    --sidebar-accent: 15 15% 15%;
+    --sidebar-accent-foreground: 40 15% 90%;
+    --sidebar-border: 15 15% 18%;
+    --sidebar-ring: 5 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+
+  .pattern-kolam {
+    background-image: radial-gradient(circle at 1px 1px, hsl(var(--primary) / 0.1) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--background)) 50%,
+    hsl(var(--muted)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
